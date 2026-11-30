@@ -49,7 +49,10 @@ impl ApplicationReleaseState {
     }
 
     pub(super) fn confirmation_phrase(snapshot: &ApplicationReleaseSnapshot) -> String {
-        format!("PUBLISH APPLICATION {} TO {}", snapshot.app_id, snapshot.branch)
+        format!(
+            "PUBLISH APPLICATION {} TO {}",
+            snapshot.app_id, snapshot.branch
+        )
     }
 }
 
@@ -94,7 +97,8 @@ impl StudioApp {
 
     pub(super) fn publish_reviewed_steam_product(&mut self) {
         let Some(preview) = self.application_release.preview.as_ref() else {
-            self.application_release.status = "Stage a release review before publishing.".to_owned();
+            self.application_release.status =
+                "Stage a release review before publishing.".to_owned();
             return;
         };
         if !preview.planned || !preview.payload_reviewed {
@@ -112,7 +116,8 @@ impl StudioApp {
             vapor_client_application::OperationPhase::Publishing,
             "Uploading the reviewed Steam application release…",
         );
-        self.application_release.status = "Uploading the reviewed Steam application release…".to_owned();
+        self.application_release.status =
+            "Uploading the reviewed Steam application release…".to_owned();
         self.status = self.application_release.status.clone();
     }
 }

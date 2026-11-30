@@ -392,9 +392,7 @@ impl StudioApp {
             self.application_release.status = if publishing.planned {
                 format!(
                     "Loo-Cast content review ready · App {} · {} files · account {}.",
-                    publishing.app_id,
-                    publishing.files,
-                    publishing.account,
+                    publishing.app_id, publishing.files, publishing.account,
                 )
             } else if publishing.succeeded {
                 format!(

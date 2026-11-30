@@ -81,12 +81,7 @@ pub(crate) fn search_field_width(ui: &egui::Ui) -> f32 {
 /// A compact shared heading pattern for first-level pages.
 pub(crate) fn page_header(ui: &mut egui::Ui, eyebrow: &str, title: &str, description: &str) {
     ui.vertical(|ui| {
-        ui.label(
-            egui::RichText::new(eyebrow)
-                .small()
-                .strong()
-                .color(ACCENT),
-        );
+        ui.label(egui::RichText::new(eyebrow).small().strong().color(ACCENT));
         ui.heading(title);
         ui.label(egui::RichText::new(description).color(MUTED_TEXT));
     });

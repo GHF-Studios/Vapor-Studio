@@ -38,6 +38,7 @@ mod workspace_editor;
 mod workspace_ops;
 
 use crate::navigation::Section;
+use application_release::ApplicationReleaseState;
 use catalog::{
     CatalogFilter, CatalogState, catalog_content_selector, catalog_content_selector_matches,
     content_kind_name, content_selector, display_catalog_identity, display_catalog_name,
@@ -49,7 +50,6 @@ use compositions::CompositionState;
 use directory_picker::DirectoryPicker;
 use eframe::egui;
 use operations::OperationState;
-use application_release::ApplicationReleaseState;
 use source_authoring::AuthoringState;
 use std::{
     path::PathBuf,
