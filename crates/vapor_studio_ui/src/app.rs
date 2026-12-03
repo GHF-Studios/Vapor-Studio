@@ -22,6 +22,8 @@ mod directory_picker;
 mod operation_center;
 #[path = "operation_protocol.rs"]
 mod operation_protocol;
+#[path = "platform_access.rs"]
+mod platform_access;
 #[path = "operations.rs"]
 mod operations;
 #[path = "pages/mod.rs"]
@@ -50,6 +52,7 @@ use compositions::CompositionState;
 use directory_picker::DirectoryPicker;
 use eframe::egui;
 use operations::OperationState;
+use platform_access::PlatformAccessState;
 use source_authoring::AuthoringState;
 use std::{
     path::PathBuf,
@@ -73,6 +76,7 @@ pub struct StudioApp {
     application_release: ApplicationReleaseState,
     status: String,
     operation: OperationState,
+    platform_access: PlatformAccessState,
     service: Option<Client>,
     service_error: Option<String>,
     service_connection_config: Option<(PathBuf, ClientHostConfig)>,
@@ -212,6 +216,7 @@ impl StudioApp {
             composition_preview: CompositionPreviewState::default(),
             status: "Choose a workspace to manage authored content. Use Vapor Launcher to play compositions.".to_owned(),
             operation,
+            platform_access: PlatformAccessState::default(),
             service: None,
             service_error: None,
             service_connection_config: None,

@@ -116,6 +116,7 @@ impl StudioApp {
             Section::Compose => "Choose the content included in a composition.",
             Section::Publish => "Review your content before sharing it.",
             Section::Diagnostics => "Check the app and its available tools.",
+            Section::PlatformAccess => "Request and use temporary, operator-approved SSH access.",
         };
         let response = ui
             .add_sized(
@@ -486,6 +487,7 @@ impl eframe::App for StudioApp {
                                 });
                             }
                         }
+                        Section::PlatformAccess => self.draw_platform_access(ui),
                     });
             }
         });
