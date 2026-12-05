@@ -117,6 +117,9 @@ impl StudioApp {
             Section::Publish => "Review your content before sharing it.",
             Section::Diagnostics => "Check the app and its available tools.",
             Section::PlatformAccess => "Request and use temporary, operator-approved SSH access.",
+            Section::GitHubActions => {
+                "Authorize and inspect Vapor's optional Actions runner bridge."
+            }
         };
         let response = ui
             .add_sized(
@@ -488,6 +491,7 @@ impl eframe::App for StudioApp {
                             }
                         }
                         Section::PlatformAccess => self.draw_platform_access(ui),
+                        Section::GitHubActions => self.draw_github_actions(ui),
                     });
             }
         });

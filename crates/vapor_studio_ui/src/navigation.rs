@@ -10,6 +10,7 @@ pub(super) enum Section {
     Publish,
     Diagnostics,
     PlatformAccess,
+    GitHubActions,
 }
 
 pub(super) struct NavigationGroup {
@@ -49,7 +50,11 @@ pub(super) const NAVIGATION_GROUPS: &[NavigationGroup] = &[
     },
     NavigationGroup {
         label: "APPLICATION",
-        sections: &[Section::Diagnostics, Section::PlatformAccess],
+        sections: &[
+            Section::Diagnostics,
+            Section::PlatformAccess,
+            Section::GitHubActions,
+        ],
         area: NavigationArea::Application,
     },
 ];
@@ -97,6 +102,7 @@ impl Section {
             Self::Publish => "Share",
             Self::Diagnostics => "App status",
             Self::PlatformAccess => "Platform access",
+            Self::GitHubActions => "Actions runner",
         }
     }
 }

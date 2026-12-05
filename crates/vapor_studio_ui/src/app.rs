@@ -18,16 +18,18 @@ mod compositions;
 mod content_creation;
 #[path = "directory_picker.rs"]
 mod directory_picker;
+#[path = "github_actions.rs"]
+mod github_actions;
 #[path = "operation_center.rs"]
 mod operation_center;
 #[path = "operation_protocol.rs"]
 mod operation_protocol;
-#[path = "platform_access.rs"]
-mod platform_access;
 #[path = "operations.rs"]
 mod operations;
 #[path = "pages/mod.rs"]
 mod pages;
+#[path = "platform_access.rs"]
+mod platform_access;
 #[path = "source_authoring.rs"]
 mod source_authoring;
 #[path = "workshop.rs"]
@@ -51,6 +53,7 @@ use composition_lifecycle::CompositionPreviewState;
 use compositions::CompositionState;
 use directory_picker::DirectoryPicker;
 use eframe::egui;
+use github_actions::GitHubActionsState;
 use operations::OperationState;
 use platform_access::PlatformAccessState;
 use source_authoring::AuthoringState;
@@ -77,6 +80,7 @@ pub struct StudioApp {
     status: String,
     operation: OperationState,
     platform_access: PlatformAccessState,
+    github_actions: GitHubActionsState,
     service: Option<Client>,
     service_error: Option<String>,
     service_connection_config: Option<(PathBuf, ClientHostConfig)>,
@@ -217,6 +221,7 @@ impl StudioApp {
             status: "Choose a workspace to manage authored content. Use Vapor Launcher to play compositions.".to_owned(),
             operation,
             platform_access: PlatformAccessState::default(),
+            github_actions: GitHubActionsState::default(),
             service: None,
             service_error: None,
             service_connection_config: None,

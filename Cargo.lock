@@ -4098,6 +4098,7 @@ dependencies = [
  "vapor_client_provider",
  "vapor_core",
  "vapor_steam",
+    "windows-sys 0.61.2",
 ]
 
 [[package]]
