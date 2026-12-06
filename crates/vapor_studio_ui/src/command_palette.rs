@@ -126,11 +126,6 @@ impl StudioApp {
                 CommandPaletteAction::Navigate(Section::Diagnostics),
             ),
             (
-                "Actions runner",
-                "github actions bridge authorize status local runner",
-                CommandPaletteAction::Navigate(Section::GitHubActions),
-            ),
-            (
                 "Open project folder",
                 "folder select source",
                 CommandPaletteAction::OpenWorkspace,
