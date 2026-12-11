@@ -30,6 +30,7 @@ impl std::fmt::Display for WorkspaceOperation {
 pub(super) enum WorkspacePanel {
     #[default]
     Sources,
+    Git,
     Content,
     Build,
 }

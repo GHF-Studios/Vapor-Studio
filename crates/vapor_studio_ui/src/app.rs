@@ -55,6 +55,7 @@ use operations::OperationState;
 use platform_access::PlatformAccessState;
 use source_authoring::AuthoringState;
 use std::{
+    collections::{BTreeMap, BTreeSet},
     path::PathBuf,
     sync::mpsc::{self, Receiver, TryRecvError},
     thread,
@@ -89,6 +90,12 @@ pub struct StudioApp {
     command_palette_selected_index: usize,
     console_open: bool,
     console_problems_active: bool,
+    git_branch_draft: String,
+    git_action_status: String,
+    git_selected_paths: BTreeMap<String, BTreeSet<String>>,
+    git_commit_message: String,
+    git_push_remote_drafts: BTreeMap<String, String>,
+    git_push_destination_drafts: BTreeMap<String, String>,
 }
 
 impl StudioApp {
@@ -229,6 +236,12 @@ impl StudioApp {
             command_palette_selected_index: 0,
             console_open: false,
             console_problems_active: false,
+            git_branch_draft: String::new(),
+            git_action_status: String::new(),
+            git_selected_paths: BTreeMap::new(),
+            git_commit_message: String::new(),
+            git_push_remote_drafts: BTreeMap::new(),
+            git_push_destination_drafts: BTreeMap::new(),
         };
         app.start_service(
             explicit_workspace,

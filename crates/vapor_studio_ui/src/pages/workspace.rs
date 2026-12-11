@@ -37,6 +37,7 @@ impl StudioApp {
         ui.horizontal_wrapped(|ui| {
             for (panel, label) in [
                 (WorkspacePanel::Sources, "Project folders"),
+                (WorkspacePanel::Git, "Git branches"),
                 (WorkspacePanel::Content, "Content projects"),
                 (WorkspacePanel::Build, "Build & run"),
             ] {
@@ -64,6 +65,7 @@ impl StudioApp {
         ui.separator();
         match self.workspace.overview_panel {
             WorkspacePanel::Sources => self.draw_workspace_registry_panel(ui),
+            WorkspacePanel::Git => self.draw_workspace_git_panel(ui),
             WorkspacePanel::Content => {
                 ui.horizontal_wrapped(|ui| {
                     for (panel, label) in [
