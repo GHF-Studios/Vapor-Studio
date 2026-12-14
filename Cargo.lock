@@ -4222,6 +4222,7 @@ dependencies = [
  "vapor_console_core",
  "vapor_devtools",
  "vapor_gui_core",
+ "vapor_product_layout",
 ]
 
 [[package]]

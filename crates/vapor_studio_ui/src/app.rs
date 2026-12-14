@@ -138,7 +138,7 @@ impl StudioApp {
                     .filter(|root| root.join("Workspace.vapor.toml").is_file())
                     .cloned()
             });
-        let fallback_root = home_directory().join("Vapor");
+        let fallback_root = default_workspace_root(vapor_product_layout::vapor_root());
         let saved_compositions = creation.storage.and_then(|storage| {
             storage
                 .get_string("profiles")
@@ -443,15 +443,31 @@ impl StudioApp {
     }
 }
 
-fn home_directory() -> PathBuf {
-    #[cfg(windows)]
-    let variable = "USERPROFILE";
-    #[cfg(not(windows))]
-    let variable = "HOME";
+fn default_workspace_root(selected_vapor_root: Option<PathBuf>) -> PathBuf {
+    selected_vapor_root
+        .map(|root| root.join("sources"))
+        .unwrap_or_default()
+}
 
-    std::env::var_os(variable)
-        .map(PathBuf::from)
-        .unwrap_or_else(std::env::temp_dir)
+#[cfg(test)]
+mod tests {
+    use super::default_workspace_root;
+    use std::path::PathBuf;
+
+    #[test]
+    fn default_workspace_root_is_nested_under_the_selected_vapor_root() {
+        let selected_root = PathBuf::from("chosen-vapor-root");
+
+        assert_eq!(
+            default_workspace_root(Some(selected_root.clone())),
+            selected_root.join("sources")
+        );
+    }
+
+    #[test]
+    fn missing_selected_root_does_not_invent_a_home_directory_default() {
+        assert!(default_workspace_root(None).as_os_str().is_empty());
+    }
 }
 
 fn configure_studio_visuals(context: &egui::Context) {
